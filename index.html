@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>五十夜推理</title>
+<meta name="claude:search" content="第一人稱 3D 實境推理密室遊戲，共十章五十案。玩家在房間裡走動，打開抽屜、轉動保險箱、撥鐘、彈琴、調收音機，蒐集證物後指認犯人。深酒紅色的黑色偵探風格畫面。又稱密室逃脫、解謎、escape room、detective puzzle game。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+:root{--wine:#3a0f17;--deep:#1c070b;--paper:#f1e8d8;--ink:#24161a;--red:#d8412c;--dim:#c9b3a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;color-scheme:dark;background:var(--deep)}
+body{color:var(--paper);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.15;margin:0;text-wrap:balance}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+button{font:inherit;color:inherit;min-height:44px;border:0;border-radius:4px;padding:8px 18px;cursor:pointer;background:rgba(28,7,11,.82)}
+button:hover{background:#571823}button:focus-visible,#view:focus-visible{outline:3px solid #ffb59f;outline-offset:2px}
+button.go{background:var(--red);color:#fff;font-weight:700}button.go:hover{background:#ef5842}
+button:disabled{opacity:.42;cursor:default}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#top{display:flex;gap:8px;align-items:center;padding:12px 16px;background:linear-gradient(rgba(20,4,8,.78),transparent)}
+#top h2{font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#top button{padding:6px 14px}
+#tip{position:absolute;left:0;top:0;background:var(--paper);color:var(--ink);padding:3px 10px;border-radius:3px;font-size:14px;font-weight:700;white-space:nowrap}
+#toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100% - 32px));text-align:center;background:rgba(28,7,11,.92);padding:10px 20px;border-radius:4px}
+#sub{position:absolute;left:50%;bottom:122px;transform:translateX(-50%);max-width:calc(100% - 32px);text-align:center;font-size:20px;font-weight:700;background:rgba(10,3,5,.85);padding:6px 18px;border-radius:4px;letter-spacing:.06em}
+#bottom{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(transparent,rgba(20,4,8,.85))}
+#inv{display:flex;gap:8px;overflow-x:auto;flex:1;padding:4px;pointer-events:auto}
+#inv button{flex:none;width:78px;height:86px;padding:2px 3px;background:rgba(241,232,216,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden}
+#inv button[aria-pressed=true]{background:var(--red)}#inv img{width:54px;height:50px;object-fit:contain}
+#inv span{font-size:13px;line-height:1.15;height:30px;width:100%;overflow:hidden;text-align:center;display:grid;place-items:center}
+#inv em{font-style:normal;color:var(--dim);align-self:center;padding:10px}
+#back{white-space:nowrap}
+#pad{position:absolute;right:16px;bottom:126px;display:none;grid-template-columns:repeat(3,48px);gap:4px}#pad button{padding:0;width:48px;height:48px;touch-action:none}
+@media(pointer:coarse){#pad{display:grid}}
+/* 首頁 */
+#home{position:fixed;inset:0;overflow:auto;background:linear-gradient(90deg,rgba(40,9,16,.96) 0,rgba(40,9,16,.8) 36%,rgba(28,7,11,.1) 72%)}
+#home>div{min-height:100%;padding:clamp(24px,6vw,84px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;max-width:640px}
+#home h1{font-size:clamp(46px,8vw,86px)}#home p{margin:0;max-width:30em;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+/* 視窗 */
+#modal{position:fixed;inset:0;background:rgba(14,3,6,.74);display:grid;place-items:center;padding:16px;overflow:auto}
+#card{background:var(--paper);color:var(--ink);width:min(720px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(20px,4vw,38px);border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#card.wide{width:min(1080px,100%)}#card h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px}#card h3{font-size:20px;margin:22px 0 8px}
+#card p{margin:0 0 12px;max-width:38em}#card button{background:#e2d3bd;color:var(--ink)}#card button:hover{background:#d6c2a5}#card button.go{background:var(--red);color:#fff}#card .row{margin-top:20px}
+.big{font:700 clamp(24px,5vw,34px)/1.5 "Noto Serif TC",serif;letter-spacing:.04em}
+.paper{background:#fffaf0;padding:22px 24px;border:1px solid #d8c6a8;box-shadow:0 6px 18px rgba(70,35,15,.16)}
+.paper.flip{transform:scaleX(-1)}.paper table{border-collapse:collapse;width:100%}.paper td{padding:6px 8px;border-bottom:1px solid #dfcfb4}.paper .grid td{text-align:center;font-size:20px}.paper ul{padding-left:1.3em;margin:8px 0}.paper li{margin:5px 0}
+#spin{display:block;margin:0 auto 14px;width:min(300px,80vw);height:230px;touch-action:none;cursor:grab}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.who>*{background:#e6d9c4!important;padding:14px 16px;border-radius:4px;text-align:left;display:block;height:auto;font-weight:400}
+.who b{display:block;font-size:18px}.who small{font-size:14px;color:#6d4b41}.who i{font-style:normal;display:block;margin-top:6px}
+.who>[aria-pressed=true]{background:#7c1d29!important;color:#fff!important}.who>[aria-pressed=true] small{color:#f3cfc0}
+.ch{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid #d8c6a8}
+.ch>div:first-child b{font:900 18px "Noto Serif TC",serif;display:block}.ch small{font-size:14px;color:#6d4b41}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.lv button{padding:4px;font-weight:700;line-height:1.2}
+#card .lv .dn{background:#7c1d29;color:#fff}.lv small{display:block;color:inherit!important;font-size:13px;font-weight:400}
+.star{color:var(--red);font-size:40px;letter-spacing:.1em}
+@media(max-width:620px){#top h2{font-size:16px}#top button{padding:6px 10px;font-size:14px}.ch{grid-template-columns:1fr}#home{background:linear-gradient(rgba(40,9,16,.55),rgba(40,9,16,.94) 60%)}#home>div{justify-content:flex-end}#pad{bottom:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="案發現場。用 W A S D 移動，拖曳轉動視角，點擊操作物品。"></canvas>
+<div id="hud" hidden>
+ <div id="top"><h2 id="ttl"></h2><button id="bNote">案件筆記</button><button id="bHint">提示</button><button id="bMenu">選單</button></div>
+ <div id="toast" role="status" hidden></div><div id="sub" hidden></div><div id="tip" hidden></div>
+ <div id="pad"><span></span><button data-k="w" aria-label="前進">↑</button><span></span><button data-k="a" aria-label="左移">←</button><button data-k="s" aria-label="後退">↓</button><button data-k="d" aria-label="右移">→</button></div>
+ <div id="bottom"><div id="inv"></div><button id="back" class="go" hidden>退後一步</button></div>
+</div>
+<div id="home"><div><h1>五十夜推理</h1><p>收藏家顧懷遠失蹤了，現場只留下一根黑羽。走進十個地點、五十個上鎖的現場，親手翻開每件東西，找出那句對不上的證詞。</p><div class="row"><button class="go" id="bGo">開始調查</button><button id="bSel">選擇案件</button><button id="bHow">操作說明</button></div></div></div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="cases.js"></script><script src="logic.js"></script><script src="world.js"></script><script src="main.js"></script>
+</body></html>
