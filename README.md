@@ -26,5 +26,13 @@ python3 -m http.server 8765
 /System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc cases.js logic.js tests/logic.test.js
 ```
 
+線索測試（只讀線索文字獨立解題，再與機關答案比對）：
+
+```bash
+/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc cases.js logic.js tests/clues.test.js
+```
+
+畫面測試（轉輪數字、指針、書本等實際呈現的內容與機關答案比對）：載入 `tests/visual.test.js` 後執行 `await visualTest(1, 50)`。
+
 介面測試：在遊戲頁面載入 `tests/ui.test.js` 後，於主控台執行 `await uiTest(1, 50)`。
 窗簾拉上時擋住窗扇，會列出 `unreach window`，屬正常情形。
