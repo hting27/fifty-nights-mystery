@@ -14,7 +14,7 @@ async function uiTest(a,b){const out=[],G=GAME,adv=ms=>{G.fast=true;for(let i=0;
    if(st.scene=='radio'){act('radio',/開啟/);let f=98,t=L.scene.radio.f,g=0;while(f!=t&&g++<60){const u=t>f;act('radio',u?/調高 0.5/:/調低 0.5/);f+=u?.5:-.5}if(!L.heard.radio)er.push('radio')}
    if(st.scene=='phone'){act('phone',/拿起/);digits('phone',L.scene.phone.t);if(!L.heard.phone)er.push('phone')}
    if(!st.solved)switch(st.type){case'safe':case'computer':digits(st.obj,a);break;case'doorpad':digits('door',a);break;
-    case'chest':[...a].forEach((c,i)=>act('chest',new RegExp('轉輪 '+(i+1)+'：加一'),+c));act('chest',/扣鎖/);break;
+    case'chest':[...a].forEach((c,i)=>act('chest',new RegExp('轉輪 '+(i+1)+'（.*加一'),+c));act('chest',/扣鎖/);break;
     case'shelf':a.forEach(i=>act('shelf',new RegExp('燙金的'+SPEC[i][0])));break;case'gclock':act('gclock',/時針往前/,a[0]);act('gclock',/分針往前/,a[1]/5);act('gclock',/拉桿/);break;
     case'piano':a.forEach(i=>act('piano',new RegExp('^'+['','Do','Re','Mi','Fa','Sol','La','Si'][i]+'$')));break;
     case'fuse':act('fuse',/蓋子/);a.forEach((x,i)=>x&&act('fuse',new RegExp('^'+ROOMS[i])));G.goFocus('fuse');adv(900);parts('fuse').forEach(p=>{if(!reach(p,h=>h.node==p))er.push('unreach fuse:'+lab(p))});act('fuse',/總閘/);break;
